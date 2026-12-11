@@ -1,14 +1,16 @@
-# Notification
-Notification service 
+# Producer Service
+
 
 
 --------------------------------------------
 # Kafka and Kafka UI run in Docker, and the Spring Boot app runs on your machine from IntelliJ. This first drawing shows how they connect
-![img.png](image/System Flow.png)
-Next is the step-by-step runtime flow, showing which method runs when you send one event.
-![img.png](image/Application flow.png)
+![img.png](image/SystemFlow.png)
 
-# What happens before the first request
+Next is the step-by-step runtime flow, showing which method runs when you send one event.
+
+![img.png](image/Applicationflow.png)
+
+## What happens before the first request
 
 1. docker compose up -d starts the kafka and kafka-ui containers on the kafka-net network.
 
@@ -20,6 +22,6 @@ Next is the step-by-step runtime flow, showing which method runs when you send o
 
 5. @KafkaListener on CustomerConsumer starts a consumer with group-id: customer-group. It joins the group, gets partition customer-topic-0, and waits. This is the "partitions assigned" line you saw in the log.
 
-# What happens on each request
+## What happens on each request
 
-![img.png](image/Steps description.png)
+![img.png](image/Stepsdescription.png)
